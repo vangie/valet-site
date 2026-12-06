@@ -45,13 +45,14 @@ body { font-family: var(--valet-sans); }
   border-left: 1px solid var(--line);
 }
 
-.valet-studio { padding-top: 30px; }
-.valet-studio > h1 {
-  margin-bottom: 20px;
-  font: 600 clamp(29px, 4vw, 35px)/1.2 var(--valet-serif);
+.valet-studio { padding-top: 24px; }
+.valet-intro { margin-bottom: 18px; }
+.valet-intro h1 {
+  font: 600 clamp(24px, 3vw, 30px)/1.2 var(--valet-serif);
   letter-spacing: -.02em;
   white-space: normal;
 }
+.valet-intro p { margin: 6px 0 0; color: var(--muted); }
 .valet-studio [id$="-card"] { scroll-margin-top: 84px; }
 .connection, .card, .save-bar, dialog { border: 1px solid #a39d90; border-radius: 4px; box-shadow: none; }
 .connection { margin-bottom: 20px; }
@@ -90,8 +91,8 @@ footer { color: var(--muted); }
   .valet-nav .valet-language { grid-area: 1 / 2; padding-left: 0; }
   .valet-nav .valet-language::after { display: none; }
   .valet-nav .valet-project-link { grid-area: 2 / 1 / 3 / 3; justify-self: end; }
-  .valet-studio { padding-top: 22px; }
-  .valet-studio > h1 { margin-bottom: 16px; }
+  .valet-studio { padding-top: 18px; }
+  .valet-intro { margin-bottom: 14px; }
 }
 @media (max-width: 360px) {
   .valet-nav .brand { gap: 6px; }
