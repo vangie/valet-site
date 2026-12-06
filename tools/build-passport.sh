@@ -35,6 +35,7 @@ cp -R "$source_dir/web/"{src,public} "$stage/web/"
 (cd "$stage" && git apply "$tools_dir/passport/studio.patch")
 cp "$tools_dir/passport/valet.css" "$stage/web/src/"
 cp "$shared_styles/"{language-switch.css,project-link.css} "$stage/web/src/"
+cp "$tools_dir/../site/"{community.css,community.js} "$stage/web/src/"
 cp "$tools_dir/../site/assets/valet.png" "$stage/web/src/"
 (
   cd "$stage/web"

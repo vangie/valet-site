@@ -1,0 +1,13 @@
+--- a/index.html
++++ b/index.html
+@@ -14,4 +14,6 @@
+   <link rel="stylesheet" href="language-switch.css?v=1" />
+   <link rel="stylesheet" href="project-link.css?v=1" />
++  <link rel="stylesheet" href="../community.css?v=1" />
++  <script type="module" src="../community.js?v=2"></script>
+ </head>
+ <body class="site is-play" data-sim-inline>
+@@ -339,2 +341,3 @@
+     <a href="https://metalio.world/INK_4" data-en="Device website">设备官网</a>
++    <valet-community data-assets="../assets/"></valet-community>
+   </footer>

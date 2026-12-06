@@ -11,19 +11,21 @@
      <div id="app"></div>
 --- a/web/src/main.js
 +++ b/web/src/main.js
-@@ -1,6 +1,9 @@
+@@ -1,6 +1,11 @@
  import './style.css';
 -import brandLogo from '../../assets/logo/logo.png';
 -import { language, text, setLanguage } from './i18n.js';
 +import './valet.css';
 +import './language-switch.css';
 +import './project-link.css';
++import './community.css';
++import './community.js';
 +import brandLogo from './valet.png';
 +import { language, text, setLanguage, rememberLanguage } from './i18n.js';
  import { Session, encode, bytes, pairing, validateWiFi, nearby, STANDBY_STEPS, POWEROFF_STEPS, powerPair, nearestStep } from './protocol.js';
  import { SerialTransport, BluetoothTransport } from './transports.js';
  import { getManifest, getImage, firmwareIdentity, firmwareUpdate, flashFirmware } from './firmware.js';
-@@ -224,8 +227,26 @@ function render() {
+@@ -224,8 +229,26 @@ function render() {
    const firmwareNote = keepFirmwareSettings ? !usbReady && !firmwareConnectionHint ? 'updateNeedsDevice' : 'flashNote' : 'fullNote';
    const flashLabel = text(keepFirmwareSettings ? 'application' : 'full');
    const connectionSupport = !linked && window.isSecureContext ? `${!supportedSerial() && !supportedBLE() ? `<p id="usb-support">${text('unsupportedUSB')}</p>` : ''}${!supportedBLE() ? `<div id="ble-support"><p>${text('unsupportedBLE')}</p><a class="bluefy-install" href="${bluefyStoreURL}" target="_blank" rel="noopener noreferrer">${text('installBluefy')}${icon('external')}</a><p>${text('bluefyNext')}</p></div>` : ''}` : '';
@@ -52,7 +54,16 @@
      <section class="connection ${linked ? 'is-connected' : ''}"><div class="connection-info"><div class="connection-title"><span class="dot ${linked ? 'on' : ''}"></span><h2>${linked ? escape(connectionLabel) : text('connectTitle')}</h2></div>${linked ? `<p class="subtle">${text('firmware')}: ${escape(deviceVersion)} · ${text('battery')}: ${snapshot?.device.battery >= 0 ? snapshot.device.battery + '%' : '—'}${currentAgent ? ` · ${escape(currentAgent.name)}` : ''}</p>` : ''}${feedback('connection')}</div><div class="actions connection-actions">${linked ? `<button id="refresh" ${busy ? 'disabled' : ''}>${text('refresh')}</button><button id="disconnect" ${busy ? 'disabled' : ''}>${text('disconnect')}</button>` : connectionButton('usb', supportedSerial()) + connectionButton('ble', supportedBLE())}</div>${connectionSupport ? `<div class="connection-support">${connectionSupport}</div>` : ''}</section>
      ${!window.isSecureContext || showBluetoothHelp ? `<div class="environment">${!window.isSecureContext ? `<p id="browser-security" class="warning">${text('insecure')}</p>` : ''}${showBluetoothHelp ? `<div id="bluetooth-panel"><p id="bluetooth-hint">${text('bluetoothHint')}</p><details id="bluetooth-help" ${bluetoothHelpOpen ? 'open' : ''}><summary>${text('bluetoothHelp')}</summary><p>${text('bluetoothBrowser')}</p><p>${text('bluetoothHelpDetail')}</p><p id="bluetooth-restart">${text('bluetoothRestart')}</p><button id="connect-ble-broad" class="small" ${busy ? 'disabled' : ''}>${text('bluetoothBroad')}</button><p>${text('bluetoothBroadHint')}</p></details></div>` : ''}</div>` : ''}
      <main class="grid"><section id="wifi-card" class="card wifi-card">${sectionHeader('wifi', 'wifiTitle', 'wifiDetail')}<div class="card-content">
-@@ -448,18 +469,14 @@ function bind() {
+@@ -264,3 +287,7 @@ function render() {
+     <div class="save-bar"><div class="save-summary"><div id="save-state" class="save-state"></div>${feedback('save')}</div><div class="actions"><button id="discard" class="quiet">${text('discard')}</button><button id="save" class="primary">${text('save')}</button></div></div>
+-    <footer><span>AI Passport Agent · ${text('title')}</span><button id="privacy-info" class="footer-privacy" aria-haspopup="dialog" aria-controls="privacy-dialog">${icon('shield')}<span>${text('privacyTitle')}</span></button></footer>
++    <footer>
++      <span>AI Passport Agent · ${text('title')}</span>
++      <button id="privacy-info" class="footer-privacy" aria-haspopup="dialog" aria-controls="privacy-dialog">${icon('shield')}<span>${text('privacyTitle')}</span></button>
++      <valet-community data-assets="../assets/"></valet-community>
++    </footer>
+     <dialog id="privacy-dialog" aria-labelledby="privacy-title" aria-describedby="privacy-intro"><h2 id="privacy-title">${text('privacyTitle')}</h2><p id="privacy-intro">${text('privacyIntro')}</p><dl class="privacy-facts"><div><dt>${text('privacyTransferTitle')}</dt><dd>${text('privacyTransfer')}</dd></div><div><dt>${text('privacyStorageTitle')}</dt><dd>${text('privacyStorage')}</dd></div><div><dt>${text('privacyServicesTitle')}</dt><dd>${text('privacyServices')}</dd></div></dl><p class="hint privacy-hosting">${text('privacyHosting')}</p><div class="actions"><button id="privacy-close" autofocus>${text('privacyClose')}</button></div></dialog>
+@@ -448,18 +475,14 @@ function bind() {
      render();
      document.getElementById('keep-firmware-settings').focus({ preventScroll: true });
    };

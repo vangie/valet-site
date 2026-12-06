@@ -6,10 +6,11 @@
   <title data-en="Valet · Open-source device firmware">Valet 随行 · 开源设备固件</title>
   <meta name="description" content="选择你的设备，体验、下载或刷入 Valet 随行开源固件。" data-en-content="Choose your device to try, download or install open-source Valet firmware.">
   <link rel="icon" href="assets/valet.png">
-  <link rel="stylesheet" href="style.css?v=language-switch">
+  <link rel="stylesheet" href="style.css?v=community-shared">
+  <link rel="stylesheet" href="community.css?v=1">
   <link rel="stylesheet" href="metalio-e-ink4-plus/language-switch.css?v=1">
   <script type="module" src="language.js?v=device-home"></script>
-  <script type="module" src="community.js"></script>
+  <script type="module" src="community.js?v=2"></script>
 </head>
 <body>
   <header class="header wrap">
@@ -47,18 +48,7 @@
   </main>
   <footer class="footer wrap">
     <span data-en="Valet · Open-source firmware">Valet 随行 · 开源固件</span>
-    <div class="community">
-      <button class="community-toggle" type="button" aria-expanded="false" aria-controls="community-code">
-        <img src="assets/qq-logo.png" alt="" width="17" height="19">
-        <span data-en="QQ group:">QQ群：</span><span>153914582</span>
-      </button>
-      <div id="community-code" class="community-code" hidden>
-        <div class="community-card">
-          <img src="assets/qq-group-153914582.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-          <p data-en="Scan with QQ to request to join">用 QQ 扫码申请入群</p>
-        </div>
-      </div>
-    </div>
+    <valet-community></valet-community>
   </footer>
 </body>
 </html>

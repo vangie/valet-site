@@ -1,0 +1,51 @@
+footer:has(> valet-community) { align-items: center; }
+valet-community {
+  display: block;
+  position: relative;
+  margin-inline-start: auto;
+  color: #545d54;
+}
+valet-community:lang(en) .community-zh,
+valet-community:not(:lang(en)) .community-en { display: none; }
+valet-community .community-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #234e3d;
+  font: 650 13px/1.35 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.community-toggle img { margin-inline-end: 4px; }
+.community-code {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: 100%;
+  width: min(206px, calc(100vw - 32px));
+  padding-bottom: 8px;
+}
+.community-card {
+  padding: 12px;
+  border: 1px solid #d4d7ca;
+  border-radius: 13px;
+  background: #fcfaf5;
+  box-shadow: 0 8px 24px #19251f1c;
+  text-align: center;
+}
+.community-card img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.community-card p { margin: 8px 0 0; font-size: 12px; line-height: 1.6; }
+valet-community .community-toggle:focus-visible { outline: 2px solid #234e3d; outline-offset: 4px; }
+@media (hover: hover) {
+  valet-community .community-toggle:hover {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
