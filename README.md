@@ -29,7 +29,7 @@ python3 -m http.server 8902 --directory _site
 
 GitHub Actions assembles the current Metalio site, builds the pinned Passport studio, and deploys GitHub Pages on pushes, manual runs and every 30 minutes. To update Passport, change the checkout SHA and release tag together in the Pages workflow. The build checks the tag and source SHA against the release receipt and runs Passport's public artifact audit before copying its output. Each project continues releasing its own firmware.
 
-The Passport header and language preference are applied by `tools/passport/studio.patch` in a temporary copy of the studio. All three pages use the language switch stylesheet from Metalio's `pages/language-switch.css`. Review `studio.patch` when updating the pinned Passport version.
+The Passport header and language preference are applied by `tools/passport/studio.patch` in a temporary copy of the studio. The site shares Metalio's `pages/language-switch.css` for language controls and `pages/project-link.css` for the repository links. Review `studio.patch` when updating the pinned Passport version.
 
 ## Domain
 

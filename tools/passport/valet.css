@@ -36,8 +36,6 @@ body { font-family: var(--valet-sans); }
 .valet-brand-copy { display: flex; align-items: baseline; gap: 11px; }
 .valet-brand-copy small { color: var(--muted); font-size: 12px; font-weight: 500; }
 .valet-nav nav { font-size: 13px; font-weight: 600; }
-.valet-nav .source-link { display: inline-flex; align-items: center; white-space: nowrap; }
-.valet-nav .source-link:hover { color: var(--ink); }
 
 .valet-studio { padding-top: 30px; }
 .valet-studio > h1 {
@@ -73,17 +71,16 @@ footer { color: var(--muted); }
   .valet-studio [id$="-card"] { scroll-margin-top: 82px; }
 }
 @media (max-width: 480px) {
-  .valet-nav-inner { gap: 8px; }
+  .valet-nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; min-height: 80px; }
   .valet-nav .brand { gap: 7px; font-size: 15px; }
   .valet-brand-copy small { font-size: 10px; }
-  .valet-nav nav { gap: 9px; }
-  .valet-nav .source-link span { display: none; }
-  .valet-nav .source-link .icon { display: block; width: 16px; height: 16px; }
+  .valet-nav nav { display: contents; }
+  .valet-nav .valet-language { grid-area: 1 / 2; }
+  .valet-nav .valet-project-link { grid-area: 2 / 1 / 3 / 3; justify-self: end; }
   .valet-studio { padding-top: 22px; }
   .valet-studio > h1 { margin-bottom: 16px; }
 }
 @media (max-width: 360px) {
-  .valet-nav-inner, .valet-nav nav { gap: 6px; }
   .valet-nav .brand { gap: 6px; }
   .valet-nav .brand img { width: 24px; height: 24px; }
   .valet-brand-copy { min-width: 0; }

@@ -4,7 +4,7 @@ set -euo pipefail
 source_dir=$1
 release=$2
 output_dir=$3
-language_css=$4
+shared_styles=$4
 tools_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=vangie/ai-passport-agent
 stage=$(mktemp -d)
@@ -34,7 +34,7 @@ cp "$source_dir/web/"{index.html,package.json,package-lock.json} "$stage/web/"
 cp -R "$source_dir/web/"{src,public} "$stage/web/"
 (cd "$stage" && git apply "$tools_dir/passport/studio.patch")
 cp "$tools_dir/passport/valet.css" "$stage/web/src/"
-cp "$language_css" "$stage/web/src/language-switch.css"
+cp "$shared_styles/"{language-switch.css,project-link.css} "$stage/web/src/"
 cp "$tools_dir/../site/assets/valet.png" "$stage/web/src/"
 (
   cd "$stage/web"
