@@ -6,33 +6,38 @@
   <title data-en="Valet · Open-source device firmware">Valet 随行 · 开源设备固件</title>
   <meta name="description" content="选择你的设备，体验、下载或刷入 Valet 随行开源固件。" data-en-content="Choose your device to try, download or install open-source Valet firmware.">
   <link rel="icon" href="assets/valet.png">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="language.js"></script>
+  <link rel="stylesheet" href="style.css?v=device-home">
+  <script type="module" src="language.js?v=device-home"></script>
 </head>
 <body>
   <header class="header wrap">
-    <a class="brand" href="./"><img src="assets/valet.png" alt="" width="34" height="34"><span data-en="Valet">Valet 随行</span></a>
-    <button id="site-language" class="language" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    <a class="brand" href="./"><img src="assets/valet.png" alt="" width="32" height="32"><span data-en="Valet">Valet 随行</span></a>
+    <div id="site-language" class="language" role="group" aria-label="页面语言" data-en-aria-label="Page language" hidden>
+      <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+    </div>
   </header>
   <main class="wrap">
-    <h1 data-en="Choose your device">选择你的设备</h1>
-    <p class="intro" data-en="Valet is open-source firmware that brings your personal assistant to the devices you carry.">Valet 随行是面向随身设备的开源固件，让个人助理跟着你走。</p>
+    <div class="intro">
+      <h1 data-en="Choose your device">选择你的设备</h1>
+      <p data-en="Open-source firmware that brings your personal assistant to the devices you carry.">Valet 随行是面向随身设备的开源固件，让个人助理跟着你走。</p>
+    </div>
     <div class="devices">
       <a class="device metalio" data-device-link href="metalio-e-ink4-plus/">
-        <div class="device-image"><img src="assets/metalio.webp?v=valet-home" alt="" width="635" height="1080"></div>
         <div class="device-copy">
-          <h2>Metalio E-Ink4 Plus</h2>
-          <p data-en="Ask about the page you’re reading, talk to your assistant, and pick up where you left off.">带着书页问 AI，和助理实时通话，问完接着读。</p>
-          <span class="device-action"><span data-en="Try or flash firmware">在线体验与固件刷写</span><span aria-hidden="true">→</span></span>
+          <h2>Metalio <span class="model-name">E-Ink4 Plus</span></h2>
+          <p data-en="Ask about what you’re reading, or call your assistant.">带着书页问 AI，和助理通话，问完接着读。</p>
+          <span class="device-action" data-en="Try or flash firmware">在线体验与固件刷写</span>
         </div>
+        <div class="device-image"><img src="assets/metalio.webp?v=valet-home" alt="" width="635" height="1080"></div>
       </a>
       <a class="device passport" data-device-link href="folotoy-ai-passport/">
-        <div class="device-image"><img src="assets/passport.webp?v=agent-home" alt="" width="557" height="883"></div>
         <div class="device-copy">
-          <h2>FoloToy AI Passport</h2>
-          <p data-en="A wearable voice terminal for asking questions, assigning tasks and talking to your assistant.">挂在胸前的语音终端，随时向个人助理提问、交办任务或发起通话。</p>
-          <span class="device-action"><span data-en="Configure or flash firmware">设备配置与固件刷写</span><span aria-hidden="true">→</span></span>
+          <h2>FoloToy <span class="model-name">AI Passport</span></h2>
+          <p data-en="Ask questions, delegate tasks and call your assistant from a wearable.">随身语音终端，随时向助理提问、交办任务或发起通话。</p>
+          <span class="device-action" data-en="Configure or flash">设备配置与固件刷写</span>
         </div>
+        <div class="device-image"><img src="assets/passport.webp?v=agent-home" alt="" width="557" height="883"></div>
       </a>
     </div>
   </main>
