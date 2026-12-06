@@ -30,7 +30,7 @@ function translate(zh, en) {
 function applyLanguage() {
   document.documentElement.lang = translate("zh-CN", "en");
   for (const translation of translations) translation.apply(translation[language]);
-  button.textContent = translate("EN", "中文");
+  button.textContent = translate("English", "中文");
   button.lang = translate("en", "zh-CN");
   button.setAttribute("aria-label", translate("Switch to English", "切换到中文"));
   for (const link of deviceLinks) {
