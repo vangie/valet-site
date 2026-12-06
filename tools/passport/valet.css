@@ -1,0 +1,98 @@
+:root {
+  --bg: #f6f4ee;
+  --ink: #141414;
+  --muted: #5a574f;
+  --green: #26241f;
+  --line: #d7d2c6;
+  --soft: #f0ede5;
+  --valet-sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --valet-serif: "Iowan Old Style", "Songti SC", "Source Han Serif SC", Palatino, serif;
+}
+
+body { font-family: var(--valet-sans); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.shell { max-width: 1180px; padding-inline: 24px; }
+.valet-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: block;
+  height: auto;
+  margin: 0;
+  background: #f6f4eef5;
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--ink);
+}
+.valet-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+}
+.valet-nav .brand { flex-shrink: 1; min-width: 0; font-size: 17px; letter-spacing: -.02em; }
+.valet-nav .brand img { width: 28px; height: 28px; flex: none; border-radius: 6px; }
+.valet-nav .brand:hover { text-decoration: none; }
+.valet-brand-copy { display: flex; align-items: baseline; gap: 11px; }
+.valet-brand-copy small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.valet-nav nav { font-size: 13px; font-weight: 600; }
+.valet-nav .source-link { display: inline-flex; align-items: center; white-space: nowrap; }
+.valet-nav .source-link:hover { color: var(--ink); }
+.valet-nav .language-options {
+  width: 134px;
+  height: 36px;
+  border-color: #b6b1a6;
+  border-radius: 999px;
+  background: white;
+}
+.valet-nav .language-thumb { border-radius: 999px; background: var(--ink); box-shadow: none; }
+.valet-nav .language-options label { border-radius: 999px; }
+.valet-nav .language-options label span { font-size: 13px; font-weight: 600; }
+.valet-nav .language-options input:checked + span { color: white; }
+.valet-nav .language-options label:has(input:focus-visible) { outline: 2px solid var(--ink); }
+
+.valet-studio { padding-top: 30px; }
+.valet-studio > h1 {
+  margin-bottom: 20px;
+  font: 600 clamp(29px, 4vw, 35px)/1.2 var(--valet-serif);
+  letter-spacing: -.02em;
+  white-space: normal;
+}
+.valet-studio [id$="-card"] { scroll-margin-top: 84px; }
+.connection, .card, .save-bar, dialog { border: 1px solid #a39d90; border-radius: 4px; box-shadow: none; }
+.connection { margin-bottom: 20px; }
+.card-head h2, .connection h2 { font-weight: 700; }
+.card-head .icon { color: var(--ink); }
+button { border-radius: 3px; }
+button:hover:not(:disabled) { border-color: #a39d90; }
+button.primary { background: var(--ink); border-color: var(--ink); }
+button.primary:hover:not(:disabled) { background: #34322d; border-color: #34322d; }
+input:not([type="checkbox"]):not([type="range"]):not([type="radio"]), select, textarea {
+  border-color: var(--line);
+  border-radius: 3px;
+}
+.empty, .tag, .agent-item, .list-row, .backend-options, .backend-options span, #bluetooth-panel { border-radius: 3px; }
+.empty, .tag, .backend-options { background: var(--soft); }
+.empty, .section-label { color: var(--muted); }
+.list-row.selected, .agent-item.editing { border-color: var(--line); background: var(--bg); }
+.save-bar { box-shadow: 0 4px 18px #1414140c; }
+dialog::backdrop { background: #14141455; }
+footer { color: var(--muted); }
+
+@media (max-width: 800px) {
+  .shell { padding-inline: 18px; }
+  .valet-brand-copy { flex-direction: column; gap: 1px; line-height: 1.3; }
+  .valet-studio [id$="-card"] { scroll-margin-top: 82px; }
+}
+@media (max-width: 480px) {
+  .valet-nav-inner { gap: 8px; }
+  .valet-nav .brand { gap: 7px; font-size: 15px; }
+  .valet-brand-copy small { font-size: 10px; }
+  .valet-nav nav { gap: 9px; }
+  .valet-nav .source-link span, .valet-nav .language-switch > .icon { display: none; }
+  .valet-nav .source-link .icon { display: block; width: 16px; height: 16px; }
+  .valet-nav .language-options { width: 108px; }
+  .valet-nav .language-options label span { font-size: 12px; }
+  .valet-studio { padding-top: 22px; }
+  .valet-studio > h1 { margin-bottom: 16px; }
+}

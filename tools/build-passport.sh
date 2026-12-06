@@ -3,9 +3,12 @@ set -euo pipefail
 
 source_dir=$1
 release=$2
+output_dir=$3
+tools_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=vangie/ai-passport-agent
-downloads=$(mktemp -d)
-trap 'rm -rf -- "$downloads"' EXIT
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+downloads="$stage/downloads"
 
 mkdir -p "$downloads/release" "$downloads/history"
 gh release download "$release" --repo "$repo" --dir "$downloads/release" \
@@ -22,7 +25,20 @@ while IFS= read -r tag; do
     --pattern release-manifest.json --pattern SHA256SUMS.txt --pattern '*.bin'
 done < "$downloads/tags"
 
-(cd "$source_dir/web" && npm ci --ignore-scripts --no-audit --no-fund)
 python3 "$source_dir/tools/web.py" firmware --from-release "$downloads/release" --release-history "$downloads/history"
-(cd "$source_dir/web" && npm run build)
-python3 "$source_dir/tools/check_web_public.py" "$source_dir/web/dist" --require-firmware
+
+# Apply the Valet presentation to a temporary copy of the pinned studio.
+mkdir -p "$stage/web"
+cp "$source_dir/web/"{index.html,package.json,package-lock.json} "$stage/web/"
+cp -R "$source_dir/web/"{src,public} "$stage/web/"
+(cd "$stage" && git apply "$tools_dir/passport/studio.patch")
+cp "$tools_dir/passport/valet.css" "$stage/web/src/"
+cp "$tools_dir/../site/assets/valet.png" "$stage/web/src/"
+(
+  cd "$stage/web"
+  npm ci --ignore-scripts --no-audit --no-fund
+  npm run build
+)
+python3 "$source_dir/tools/check_web_public.py" "$stage/web/dist" --require-firmware
+mkdir -p "$output_dir"
+cp -R "$stage/web/dist/." "$output_dir/"
