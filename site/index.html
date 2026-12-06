@@ -6,16 +6,19 @@
   <title data-en="Valet · Open-source device firmware">Valet 随行 · 开源设备固件</title>
   <meta name="description" content="选择你的设备，体验、下载或刷入 Valet 随行开源固件。" data-en-content="Choose your device to try, download or install open-source Valet firmware.">
   <link rel="icon" href="assets/valet.png">
-  <link rel="stylesheet" href="style.css?v=community">
+  <link rel="stylesheet" href="style.css?v=language-switch">
+  <link rel="stylesheet" href="metalio-e-ink4-plus/language-switch.css?v=1">
   <script type="module" src="language.js?v=device-home"></script>
   <script type="module" src="community.js"></script>
 </head>
 <body>
   <header class="header wrap">
     <a class="brand" href="./"><img src="assets/valet.png" alt="" width="32" height="32"><span data-en="Valet">Valet 随行</span></a>
-    <div id="site-language" class="language" role="group" aria-label="页面语言" data-en-aria-label="Page language" hidden>
-      <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button>
-      <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+    <div id="site-language" class="valet-language" role="group" aria-label="页面语言" data-en-aria-label="Page language" hidden>
+      <div class="valet-language-options">
+        <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+      </div>
     </div>
   </header>
   <main class="wrap">

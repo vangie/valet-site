@@ -31,28 +31,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .brand img { display: block; border-radius: 8px; }
-.language {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  background: #fcfaf5;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-.language[hidden] { display: none; }
-.language button {
-  min-height: 30px;
-  padding: 4px 11px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: 600 13px/1.25 var(--sans);
-  cursor: pointer;
-}
-.language button:hover { color: var(--ink); }
-.language button[aria-pressed="true"] { background: var(--green); color: white; }
-
 main.wrap { padding-block: clamp(38px, 5.5vw, 72px) 52px; }
 .intro { max-width: 600px; }
 h1 {

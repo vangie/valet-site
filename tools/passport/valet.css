@@ -38,18 +38,6 @@ body { font-family: var(--valet-sans); }
 .valet-nav nav { font-size: 13px; font-weight: 600; }
 .valet-nav .source-link { display: inline-flex; align-items: center; white-space: nowrap; }
 .valet-nav .source-link:hover { color: var(--ink); }
-.valet-nav .language-options {
-  width: 134px;
-  height: 36px;
-  border-color: #b6b1a6;
-  border-radius: 999px;
-  background: white;
-}
-.valet-nav .language-thumb { border-radius: 999px; background: var(--ink); box-shadow: none; }
-.valet-nav .language-options label { border-radius: 999px; }
-.valet-nav .language-options label span { font-size: 13px; font-weight: 600; }
-.valet-nav .language-options input:checked + span { color: white; }
-.valet-nav .language-options label:has(input:focus-visible) { outline: 2px solid var(--ink); }
 
 .valet-studio { padding-top: 30px; }
 .valet-studio > h1 {
@@ -89,10 +77,15 @@ footer { color: var(--muted); }
   .valet-nav .brand { gap: 7px; font-size: 15px; }
   .valet-brand-copy small { font-size: 10px; }
   .valet-nav nav { gap: 9px; }
-  .valet-nav .source-link span, .valet-nav .language-switch > .icon { display: none; }
+  .valet-nav .source-link span { display: none; }
   .valet-nav .source-link .icon { display: block; width: 16px; height: 16px; }
-  .valet-nav .language-options { width: 108px; }
-  .valet-nav .language-options label span { font-size: 12px; }
   .valet-studio { padding-top: 22px; }
   .valet-studio > h1 { margin-bottom: 16px; }
+}
+@media (max-width: 360px) {
+  .valet-nav-inner, .valet-nav nav { gap: 6px; }
+  .valet-nav .brand { gap: 6px; }
+  .valet-nav .brand img { width: 24px; height: 24px; }
+  .valet-brand-copy { min-width: 0; }
+  .valet-brand-copy small { white-space: normal; }
 }
