@@ -9,7 +9,15 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+}
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 .wrap { width: min(100% - 56px, 1080px); margin-inline: auto; }
@@ -109,9 +117,56 @@ h1 {
   object-fit: contain;
   filter: drop-shadow(0 9px 8px #19251f2b);
 }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: auto;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.community { position: relative; margin-inline-start: auto; }
+.community-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: 650 13px/1.35 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.community-toggle img { margin-inline-end: 4px; }
+.community-code {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 100%;
+  width: min(206px, calc(100vw - 32px));
+  padding-bottom: 8px;
+}
+.community-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fcfaf5;
+  box-shadow: 0 8px 24px #19251f1c;
+  text-align: center;
+}
+.community-card img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.community-card p { margin: 8px 0 0; font-size: 12px; }
 @media (hover: hover) {
   .device:hover { border-color: #849a8b; box-shadow: 0 7px 18px #19251f0b; }
   .device:hover .device-action::after { transform: translateX(3px); }
+  .community-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (max-width: 800px) {
   .devices { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 26px; }

@@ -6,6 +6,16 @@ The shared website for Valet open-source device firmware:
 - `/metalio-e-ink4-plus/` — Metalio product page, simulator and firmware flasher
 - `/folotoy-ai-passport/` — Passport web studio with USB and Bluetooth configuration and USB firmware flashing
 
+## Community / 交流群
+
+**Valet 随行固件交流群 · QQ 153914582**
+
+欢迎交流 Metalio E-Ink4 Plus 和 FoloToy AI Passport 的刷机、配置与日常用法。用 QQ 扫码或搜索群号，回答入群问题后等待审核。
+
+Discuss flashing, setup, and everyday use of both devices. Scan the code with QQ or search for the group number, then answer the question to request to join.
+
+<img src="site/assets/qq-group-153914582.webp" alt="QQ join code for Valet firmware group 153914582" width="180">
+
 ## Build
 
 Requires Python 3, Node.js, `jq`, and an authenticated GitHub CLI. Both studios serve firmware from this site.
