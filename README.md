@@ -4,19 +4,20 @@ The shared website for Valet open-source device firmware:
 
 - `https://valet.codelife.me/` — device selection
 - `/metalio-e-ink4-plus/` — Metalio product page, simulator and firmware flasher
-- `/folotoy-ai-passport/` — Passport product page and links to its web studio, firmware and source
+- `/folotoy-ai-passport/` — Passport web studio with USB and Bluetooth configuration and USB firmware flashing
 
 ## Build
 
-Requires Python 3 and an authenticated GitHub CLI. The build downloads public Metalio release assets and serves them from the same origin as the flasher.
+Requires Python 3, Node.js, `jq`, and an authenticated GitHub CLI. Both studios serve firmware from this site.
 
 ```sh
 git clone https://github.com/vangie/valet-e-ink4-plus.git sources/metalio
-bash build.sh sources/metalio _site
+git clone --branch v0.8.2 --recurse-submodules https://github.com/vangie/ai-passport-agent.git sources/passport
+bash build.sh sources/metalio sources/passport v0.8.2 _site
 python3 -m http.server 8902 --directory _site
 ```
 
-GitHub Actions assembles the current Metalio site, mirrors firmware and deploys GitHub Pages on pushes, manual runs and every 30 minutes. Device firmware remains in its own repository.
+GitHub Actions assembles the current Metalio site, builds the pinned Passport studio, and deploys GitHub Pages on pushes, manual runs and every 30 minutes. To update Passport, change the checkout SHA and release tag together in the Pages workflow. The build checks the tag and source SHA against the release receipt and runs Passport's public artifact audit before copying its output. Each project continues releasing its own firmware.
 
 ## Domain
 
